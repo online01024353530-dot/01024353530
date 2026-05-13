@@ -232,15 +232,17 @@ export default function App() {
     e.preventDefault();
     if (!dischargingPatient) return;
 
-    setPatients(patients.map(p => p.id === dischargingPatient.id ? { 
-      ...p, 
-      status: 'خروج', 
-      dischargeDate: new Date().toISOString(),
-      dischargeOutcome: dischargeOutcome 
-    } : p));
+    if (window.confirm(`تأكيد خروج المريض: ${dischargingPatient.fullName}\nالحالة: ${dischargeOutcome}\nمدة الإقامة: ${calculateStayDuration(dischargingPatient)}\n\nهل أنت متأكد من استمرار هذه العملية؟`)) {
+      setPatients(patients.map(p => p.id === dischargingPatient.id ? { 
+        ...p, 
+        status: 'خروج', 
+        dischargeDate: new Date().toISOString(),
+        dischargeOutcome: dischargeOutcome 
+      } : p));
 
-    setShowDischargeModal(false);
-    setDischargingPatient(null);
+      setShowDischargeModal(false);
+      setDischargingPatient(null);
+    }
   };
 
   const calculateStayDuration = (patient: Patient) => {
@@ -1033,7 +1035,10 @@ export default function App() {
                   </div>
                   <div className="flex items-start gap-3">
                     <div className="bg-indigo-100 text-indigo-600 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</div>
-                    <p className="text-slate-600 text-sm">تأكد من تثبيت **Node.js** على جهاز الكمبيوتر الخاص بك.</p>
+                    <p className="text-slate-600 text-sm">
+                      تأكد من تثبيت **Node.js** (إصدار LTS) من الرابط الرسمي: 
+                      <a href="https://nodejs.org" target="_blank" rel="noreferrer" className="text-indigo-600 underline ml-1 hover:text-indigo-800">nodejs.org</a>
+                    </p>
                   </div>
                   <div className="flex items-start gap-3">
                     <div className="bg-indigo-100 text-indigo-600 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</div>
@@ -1042,11 +1047,11 @@ export default function App() {
                   <div className="bg-slate-900 text-indigo-300 p-4 rounded-xl font-mono text-xs ltr">
                     npm install<br/>
                     npm run build<br/>
-                    npm run electron:build
+                    npm run desktop:build
                   </div>
                   <div className="flex items-start gap-3">
                     <div className="bg-indigo-100 text-indigo-600 w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">4</div>
-                    <p className="text-slate-600 text-sm">ستجد الملف النهائي في مجلد **release** داخل المشروع.</p>
+                    <p className="text-slate-600 text-sm">ستجد الملف النهائي (EXE) في مجلد **release** داخل المشروع.</p>
                   </div>
                 </div>
 
